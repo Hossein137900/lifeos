@@ -144,6 +144,8 @@ test("mobile top bar stays in place while scrolling in English and Persian", asy
       await mkdir(process.env.LIFEOS_QA_SCREENSHOTS_DIR, { recursive: true });
       await page.screenshot({ path: join(process.env.LIFEOS_QA_SCREENSHOTS_DIR, `fixed-header-${locale}.png`) });
     }
+    await header.locator(`a[href="/${locale}/notifications"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/notifications/?$`));
   }
 });
 
