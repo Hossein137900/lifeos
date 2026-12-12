@@ -1,13 +1,18 @@
 import { toNextJsHandler } from "better-auth/next-js";
 import { auth } from "@/src/core/auth/auth";
+import { connectDb } from "@/src/core/db/client";
 import { authIndexesReady } from "@/src/core/db/indexes";
 import { verifyEmailTransport } from "@/src/integrations/email/smtp";
 
 const handler = toNextJsHandler(auth);
 
-export const GET = handler.GET;
+export async function GET(request: Request): Promise<Response> {
+  await connectDb();
+  return handler.GET(request);
+}
 
 export async function POST(request: Request): Promise<Response> {
+  await connectDb();
   const path = new URL(request.url).pathname;
   if (path.endsWith("/sign-up/email") || path.endsWith("/request-password-reset") || path.endsWith("/forget-password")) {
     if (!(await verifyEmailTransport())) {

@@ -307,9 +307,80 @@
 .module-card[data-art] strong { font-size: 15px; text-shadow: 0 2px 9px rgb(0 0 0 / .35); }
 .module-card[data-art] .module-number { color: #d6cbff; }
 .module-card[data-art] .text-link { color: #e5dcff; }
-.bottom-link[aria-current="page"] { color: color-mix(in srgb, var(--app-accent) 80%, white); }
-.bottom-link:not(.bottom-add)[aria-current="page"] svg {
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--app-accent) 48%, transparent));
+.bottom-nav {
+  border-color: color-mix(in srgb, var(--app-text) 22%, var(--app-accent) 12%);
+  background:
+    linear-gradient(155deg, color-mix(in srgb, var(--app-text) 13%, transparent), transparent 43%),
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--app-accent) 17%, transparent), transparent 72%),
+    color-mix(in srgb, var(--app-surface) 98%, transparent);
+  box-shadow: 0 18px 48px rgb(1 4 17 / .43),
+    0 0 30px color-mix(in srgb, var(--app-accent) 11%, transparent),
+    inset 0 1px color-mix(in srgb, white 28%, transparent);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+.bottom-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, white 13%, transparent);
+  box-shadow: inset 0 1px color-mix(in srgb, white 18%, transparent);
+  pointer-events: none;
+}
+.bottom-link { z-index: 1; transition: color .22s var(--glass-ease), transform .22s var(--glass-ease); }
+.bottom-link-icon {
+  color: color-mix(in srgb, var(--app-text) 76%, var(--app-accent));
+  transition: color .22s var(--glass-ease), background-color .22s var(--glass-ease),
+    box-shadow .22s var(--glass-ease), transform .22s var(--glass-ease);
+}
+.bottom-link-label { color: var(--app-muted); transition: color .22s var(--glass-ease); }
+.bottom-link:not(.bottom-add):hover .bottom-link-icon { transform: translateY(-2px); }
+.bottom-link:not(.bottom-add)[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--app-accent) 35%, transparent);
+  border-radius: 16px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--app-accent) 25%, transparent),
+    color-mix(in srgb, var(--app-accent) 8%, transparent));
+  box-shadow: inset 0 1px color-mix(in srgb, white 15%, transparent),
+    0 4px 15px color-mix(in srgb, var(--app-accent) 9%, transparent);
+  pointer-events: none;
+}
+.bottom-link:not(.bottom-add)[aria-current="page"] .bottom-link-icon {
+  color: color-mix(in srgb, var(--app-accent) 62%, white);
+  background: color-mix(in srgb, var(--app-accent) 21%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--app-accent) 16%, transparent);
+  transform: translateY(-1px);
+}
+.bottom-link[aria-current="page"] .bottom-link-label { color: var(--app-text); }
+.bottom-add .bottom-link-icon {
+  position: relative;
+  color: var(--app-background);
+  border: 1px solid color-mix(in srgb, white 54%, var(--app-accent));
+  background: linear-gradient(145deg, color-mix(in srgb, white 32%, var(--app-accent)),
+    var(--app-accent) 65%, color-mix(in srgb, var(--app-accent) 83%, #6e80f6));
+  box-shadow: 0 9px 23px color-mix(in srgb, var(--app-accent) 37%, transparent),
+    inset 0 1px color-mix(in srgb, white 64%, transparent), inset 0 -2px rgb(9 11 39 / .16);
+}
+.bottom-add .bottom-link-icon::before {
+  content: "";
+  position: absolute;
+  inset: 3px 5px auto;
+  height: 17px;
+  border-radius: 13px;
+  background: linear-gradient(to bottom, rgb(255 255 255 / .26), transparent);
+  pointer-events: none;
+}
+.bottom-add .bottom-link-icon svg { position: relative; z-index: 1; }
+.bottom-add .bottom-link-label { color: var(--app-text); font-weight: 700; }
+.bottom-add:hover .bottom-link-icon { transform: translateY(-3px) scale(1.035); }
+.bottom-add[aria-current="page"] .bottom-link-icon {
+  box-shadow: 0 9px 27px color-mix(in srgb, var(--app-accent) 52%, transparent),
+    0 0 24px color-mix(in srgb, var(--app-accent) 24%, transparent), inset 0 1px rgb(255 255 255 / .75);
 }
 
 html[dir="ltr"] .dashboard-hero-art img,
@@ -351,7 +422,7 @@ html[dir="ltr"] .module-card[data-art]::after {
     padding-inline: 12px;
     border-radius: 16px;
     background: linear-gradient(145deg, rgb(255 255 255 / .13), transparent 42%),
-      color-mix(in srgb, var(--app-surface) 82%, transparent);
+      color-mix(in srgb, var(--app-surface) 94%, transparent);
     box-shadow: 0 14px 36px rgb(0 3 16 / .32), inset 0 1px rgb(255 255 255 / .19);
     backdrop-filter: blur(18px) saturate(135%);
     -webkit-backdrop-filter: blur(18px) saturate(135%);
@@ -365,6 +436,7 @@ html[dir="ltr"] .module-card[data-art]::after {
   .dashboard-highlight { min-height: 137px; }
   .dashboard-widget { min-height: 188px; }
   .page-heading[data-art] { min-height: 145px; padding: 20px; }
+  .bottom-nav { border-radius: 25px; padding: 7px; max-width: none; }
 }
 @media (max-width: 430px) {
   .dashboard-highlights { gap: 9px; }
@@ -378,10 +450,15 @@ html[dir="ltr"] .module-card[data-art]::after {
   .page-heading[data-art] { min-height: 133px; padding: 17px; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .app-shell .glass-panel, .topbar, .app-shell .sidebar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .app-shell .glass-panel, .topbar, .app-shell .sidebar, .bottom-nav {
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .bottom-nav, .topbar { background: var(--app-surface); }
 }
 .app-shell[data-quality="lite"] .topbar,
 .app-shell[data-reduce-transparency="true"] .topbar,
+.app-shell[data-quality="lite"] .bottom-nav,
+.app-shell[data-reduce-transparency="true"] .bottom-nav,
 .app-shell[data-quality="lite"] .sidebar,
 .app-shell[data-reduce-transparency="true"] .sidebar,
 .app-shell[data-quality="lite"] .dashboard-hero .eyebrow,
@@ -391,6 +468,8 @@ html[dir="ltr"] .module-card[data-art]::after {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+.app-shell[data-quality="lite"] .topbar,
+.app-shell[data-reduce-transparency="true"] .topbar { background: var(--app-surface); }
 @media (prefers-reduced-motion: reduce) {
   .dashboard-highlight img, .dashboard-widget-art img { transition: none; }
 }

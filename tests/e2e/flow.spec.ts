@@ -119,7 +119,7 @@ test("bilingual entry is accessible", async ({ page }) => {
   expect(accessibility.violations).toEqual([]);
 });
 
-test("mobile top bar stays in place while scrolling in English and Persian", async ({ page, request }, testInfo) => {
+test("mobile header and dock stay usable while scrolling in English and Persian", async ({ page, request }, testInfo) => {
   test.skip(!testInfo.project.name.startsWith("mobile-"), "Mobile viewport only");
   test.setTimeout(120000);
   await createAndSignIn(page, request, `lifeos-header-${crypto.randomUUID().slice(0, 8)}@example.test`);
@@ -127,7 +127,14 @@ test("mobile top bar stays in place while scrolling in English and Persian", asy
   for (const locale of ["en", "fa"] as const) {
     await page.goto(`/${locale}/tasks`);
     const header = page.locator(".topbar");
+    const dock = page.locator(".bottom-nav");
     await expect(header).toBeVisible();
+    await expect(dock).toBeVisible();
+    await expect(dock.locator(".bottom-link")).toHaveCount(5);
+    await expect(dock.locator(`a[href="/${locale}/more"]`)).toHaveAttribute("aria-current", "page");
+    const dockBox = await dock.boundingBox();
+    expect(dockBox?.x).toBeGreaterThanOrEqual(8);
+    expect((dockBox?.x ?? 0) + (dockBox?.width ?? 0)).toBeLessThanOrEqual((page.viewportSize()?.width ?? 390) - 8);
     const initial = await header.boundingBox();
     expect(initial).not.toBeNull();
     const main = await page.locator("#main").boundingBox();
@@ -146,7 +153,23 @@ test("mobile top bar stays in place while scrolling in English and Persian", asy
     }
     await header.locator(`a[href="/${locale}/notifications"]`).click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/notifications/?$`));
+    await dock.locator(`a[href="/${locale}/quick-add"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/quick-add/?$`));
+    await expect(dock.locator(`a[href="/${locale}/quick-add"]`)).toHaveAttribute("aria-current", "page");
   }
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/fa/tasks");
+  await expect(page.getByRole("button", { name: "افزودن کار" })).toBeVisible();
+  const narrowDock = page.locator(".bottom-nav");
+  await expect(narrowDock).toBeVisible();
+  const narrowBox = await narrowDock.boundingBox();
+  expect(narrowBox?.x).toBeGreaterThanOrEqual(6);
+  expect((narrowBox?.x ?? 0) + (narrowBox?.width ?? 0)).toBeLessThanOrEqual(314);
+  const touchAreas = await narrowDock.locator(".bottom-link").evaluateAll((links) =>
+    links.map((link) => ({ width: link.getBoundingClientRect().width, height: link.getBoundingClientRect().height })));
+  expect(touchAreas.every((area) => area.width >= 48 && area.height >= 48)).toBe(true);
+  if (testInfo.project.name === "mobile-webkit" && process.env.LIFEOS_QA_SCREENSHOTS_DIR)
+    await page.screenshot({ path: join(process.env.LIFEOS_QA_SCREENSHOTS_DIR, "dock-narrow-fa.png") });
 });
 
 test.describe("action toast requests", () => {

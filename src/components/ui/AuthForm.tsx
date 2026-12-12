@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, LockKeyhole, Mail, Sparkles } from "lucide-react";
 import { authClient } from "@/src/core/auth/client";
 import { text, type Locale } from "@/src/i18n/text";
+import { useHydrated } from "./useHydrated";
 
 type Mode = "login" | "register" | "forgot" | "reset";
 
@@ -20,6 +21,7 @@ export function AuthForm({
 }) {
   const t = text[locale];
   const router = useRouter();
+  const ready = useHydrated();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -110,6 +112,7 @@ export function AuthForm({
               id="auth-name"
               type="text"
               name="name"
+              disabled={!ready}
               required
               minLength={2}
               maxLength={80}
@@ -128,6 +131,7 @@ export function AuthForm({
                 id="auth-email"
                 type="email"
                 name="email"
+                disabled={!ready}
                 required
                 autoComplete="email"
                 dir="ltr"
@@ -150,6 +154,7 @@ export function AuthForm({
                 id="auth-password"
                 type="password"
                 name="password"
+                disabled={!ready}
                 required
                 minLength={8}
                 autoComplete={
@@ -175,7 +180,7 @@ export function AuthForm({
           </p>
         )}
         <button
-          disabled={busy}
+          disabled={!ready || busy}
           className="primary-button full-button"
           type="submit"
         >

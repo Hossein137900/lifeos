@@ -1,13 +1,14 @@
 import Link from "next/link";
 import {
   Bell,
-  Compass,
+  LayoutGrid,
   House,
   Plus,
   Search,
   Sparkles,
   Target,
   CalendarDays,
+  CalendarCheck2,
   Settings2,
   ListTodo,
   FolderKanban,
@@ -27,6 +28,7 @@ import { QualityBoot } from "@/src/design/QualityControls";
 import { AudioProvider } from "@/src/components/ui/AudioEngine";
 import { OfflineSyncStatus } from "@/src/components/ui/OfflineSyncStatus";
 import { NumericInputGuard } from "@/src/components/ui/NumericInputGuard";
+import { modules } from "@/src/core/modules/registry";
 
 export function AppShell({
   locale,
@@ -46,11 +48,13 @@ export function AppShell({
   const t = text[locale];
   const nav = [
     { href: `/${locale}`, icon: House, label: t.home },
-    { href: `/${locale}/today`, icon: CalendarDays, label: t.today },
+    { href: `/${locale}/today`, icon: CalendarCheck2, label: t.today },
     { href: `/${locale}/quick-add`, icon: Plus, label: t.add },
     { href: `/${locale}/search`, icon: Search, label: t.search },
-    { href: `/${locale}/more`, icon: Compass, label: t.more },
+    { href: `/${locale}/more`, icon: LayoutGrid, label: t.more },
   ];
+  const morePaths = modules.filter((item) => item.route && !["quick-add", "search"].includes(item.route))
+    .map((item) => `/${locale}/${item.route}`);
   const sections = [
     { href: `/${locale}/goals`, icon: Target, label: t.goals },
     { href: `/${locale}/tasks`, icon: ListTodo, label: locale === "fa" ? "کارها" : "Tasks" },
@@ -163,9 +167,11 @@ export function AppShell({
             key={href}
             className={index === 2 ? "bottom-link bottom-add" : "bottom-link"}
             href={href}
+            activeOn={index === 4 ? morePaths : undefined}
           >
-            <Icon size={index === 2 ? 24 : 20} />
-            <span>{label}</span>
+            <span className="bottom-link-icon" aria-hidden="true"><Icon size={index === 2 ? 26 : 21}
+              strokeWidth={index === 2 ? 2.4 : 2.1} /></span>
+            <span className="bottom-link-label">{label}</span>
           </ShellNavLink>
         ))}
       </nav>
