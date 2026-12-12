@@ -1,14 +1,20 @@
-import { getDb } from "@/src/core/db/client";
-import { requestOwner } from "@/src/core/auth/session";
-import { denied, privateJson } from "@/src/core/auth/http";
+import { z } from "zod";
+import { ObjectId } from "mongodb";
+import { ownerFor, apiError } from "@/src/core/api/response";
+import { privateJson } from "@/src/core/auth/http";
+import { notificationCollection, notificationDto } from "@/src/modules/notifications/service";
 
 export async function GET(request: Request) {
-  const ownerId = await requestOwner(request);
-  if (!ownerId) return denied();
-  const items = await getDb().collection("notifications")
-    .find({ ownerId }).sort({ createdAt: -1, _id: -1 }).limit(20).toArray();
-  return privateJson({ items: items.map((item) => ({
-    id: item._id.toHexString(), title: item.title, message: item.message,
-    createdAt: item.createdAt.toISOString(), read: Boolean(item.readAt),
-  })) });
+  const ownerId = await ownerFor(request);
+  if (ownerId instanceof Response) return ownerId;
+  const url = new URL(request.url);
+  const parsed = z.object({ cursor: z.string().regex(/^[0-9a-f]{24}$/i).optional(),
+    unread: z.enum(["true", "false"]).optional() }).safeParse(Object.fromEntries(url.searchParams));
+  if (!parsed.success) return apiError("INVALID_QUERY", 400);
+  const cursor = parsed.data.cursor ? new ObjectId(parsed.data.cursor) : null;
+  const filter = { ownerId, ...(cursor ? { _id: { $lt: cursor } } : {}),
+    ...(parsed.data.unread === "true" ? { readAt: null } : {}) };
+  const rows = await notificationCollection().find(filter).sort({ _id: -1 }).limit(31).toArray();
+  return privateJson({ items: rows.slice(0, 30).map((item) => notificationDto(item)),
+    nextCursor: rows.length > 30 ? rows[29]._id.toHexString() : null });
 }

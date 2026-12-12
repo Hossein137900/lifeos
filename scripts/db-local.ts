@@ -3,10 +3,10 @@ import { resolve } from "node:path";
 import { MongoMemoryReplSet } from "mongodb-memory-server";
 
 async function main() {
-  const dbPath = resolve(process.cwd(), ".data", "mongodb");
+  const dbPath = resolve(process.cwd(), process.env.LIFEOS_LOCAL_MONGO_DIR || ".data/mongodb");
   await mkdir(dbPath, { recursive: true });
   const replica = await MongoMemoryReplSet.create({
-    instanceOpts: [{ port: 27017, dbPath }],
+    instanceOpts: [{ port: 27017, dbPath, launchTimeout: 60000 }],
     replSet: { count: 1, name: "rs0", storageEngine: "wiredTiger" },
   });
   console.log(`Local MongoDB replica set ready at ${replica.getUri()}`);

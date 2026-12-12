@@ -1,25 +1,48 @@
 import { ObjectId } from "mongodb";
 import { z } from "zod";
 import { getDb } from "@/src/core/db/client";
-import { requestOwner } from "@/src/core/auth/session";
-import { denied, privateJson, sameOrigin } from "@/src/core/auth/http";
+import { ownerFor, parseBody, apiError } from "@/src/core/api/response";
+import { privateJson } from "@/src/core/auth/http";
 import { taskCollection, taskDto } from "@/src/modules/goals/repository";
+import { updateTask, updateTaskSchema, deleteTask } from "@/src/modules/tasks/service";
 
-const updateSchema = z.object({ status: z.enum(["open", "done"]), expectedVersion: z.number().int().positive() });
-
-export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  if (!sameOrigin(request)) return privateJson({ error: "INVALID_ORIGIN" }, { status: 403 });
-  const ownerId = await requestOwner(request);
-  if (!ownerId) return denied();
+type Context = { params: Promise<{ id: string }> };
+export async function GET(request: Request, { params }: Context) {
+  const ownerId = await ownerFor(request);
+  if (ownerId instanceof Response) return ownerId;
   const { id } = await params;
-  if (!ObjectId.isValid(id)) return privateJson({ error: "NOT_FOUND" }, { status: 404 });
-  const parsed = updateSchema.safeParse(await request.json().catch(() => null));
-  if (!parsed.success) return privateJson({ error: "INVALID_INPUT" }, { status: 400 });
-  const task = await taskCollection(getDb()).findOneAndUpdate(
-    { _id: new ObjectId(id), ownerId, version: parsed.data.expectedVersion, deletedAt: { $exists: false } },
-    { $set: { status: parsed.data.status, updatedAt: new Date() }, $inc: { version: 1 } },
-    { returnDocument: "after" },
-  );
-  if (!task) return privateJson({ error: "NOT_FOUND_OR_CONFLICT" }, { status: 409 });
-  return privateJson(taskDto(task));
+  if (!ObjectId.isValid(id)) return apiError("NOT_FOUND", 404);
+  const task = await taskCollection(getDb()).findOne({ _id: new ObjectId(id), ownerId, deletedAt: { $exists: false } });
+  return task ? privateJson(taskDto(task)) : apiError("NOT_FOUND", 404);
+}
+
+export async function PATCH(request: Request, { params }: Context) {
+  const ownerId = await ownerFor(request, true);
+  if (ownerId instanceof Response) return ownerId;
+  const input = await parseBody(request, updateTaskSchema);
+  if (input instanceof Response) return input;
+  try {
+    const result = await updateTask(ownerId, (await params).id, input);
+    return privateJson(result.value);
+  } catch (error) {
+    if (error instanceof Error && error.message === "TASK_NOT_FOUND") return apiError("NOT_FOUND", 404);
+    if (error instanceof Error && error.message === "VERSION_CONFLICT") return apiError("VERSION_CONFLICT", 409);
+    if (error instanceof Error && ["RECURRENCE_EDIT_REQUIRES_SERIES",
+      "RECURRENCE_EDIT_REQUIRES_NEW_SERIES", "PLAN_STEP_EDIT_REQUIRES_PLAN"].includes(error.message)) return apiError(error.message, 409);
+    if (error instanceof Error && ["GOAL_NOT_FOUND", "PROJECT_NOT_FOUND", "PARENT_NOT_FOUND", "TASK_CYCLE", "TASK_DEPTH_EXCEEDED"].includes(error.message)) return apiError(error.message, 400);
+    return apiError("TASK_UPDATE_FAILED", 503);
+  }
+}
+
+export async function DELETE(request: Request, { params }: Context) {
+  const ownerId = await ownerFor(request, true);
+  if (ownerId instanceof Response) return ownerId;
+  const input = await parseBody(request, z.object({ expectedVersion: z.int().positive(), operationId: z.uuid() }));
+  if (input instanceof Response) return input;
+  try { return privateJson((await deleteTask(ownerId, (await params).id, input.expectedVersion, input.operationId)).value); }
+  catch (error) {
+    if (error instanceof Error && error.message === "TASK_NOT_FOUND") return apiError("NOT_FOUND", 404);
+    if (error instanceof Error && error.message === "VERSION_CONFLICT") return apiError("VERSION_CONFLICT", 409);
+    return apiError("TASK_DELETE_FAILED", 503);
+  }
 }

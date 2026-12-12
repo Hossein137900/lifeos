@@ -7,7 +7,7 @@ import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } fro
 
 export interface StorageAdapter {
   put(ownerId: string, key: string, body: Readable, contentType: string): Promise<void>;
-  get(ownerId: string, key: string): Promise<Readable>;
+  get(ownerId: string, key: string, range?: { start: number; end: number }): Promise<Readable>;
   delete(ownerId: string, key: string): Promise<void>;
 }
 
@@ -19,7 +19,7 @@ function safeKey(ownerId: string, key: string): string {
 export class LocalPrivateStorage implements StorageAdapter {
   private readonly root: string;
   constructor(root = process.env.PRIVATE_STORAGE_DIR || join(process.cwd(), ".data", "files")) {
-    this.root = resolve(root);
+    this.root = resolve(/* turbopackIgnore: true */ root);
     const publicRoot = resolve(process.cwd(), "public");
     if (this.root === publicRoot || this.root.startsWith(publicRoot + sep)) throw new Error("Storage must be outside public");
   }
@@ -29,7 +29,9 @@ export class LocalPrivateStorage implements StorageAdapter {
     await mkdir(join(this.root, ownerId), { recursive: true });
     await pipeline(body, createWriteStream(path, { flags: "wx" }));
   }
-  async get(ownerId: string, key: string): Promise<Readable> { return createReadStream(this.path(ownerId, key)); }
+  async get(ownerId: string, key: string, range?: { start: number; end: number }): Promise<Readable> {
+    return createReadStream(this.path(ownerId, key), range);
+  }
   async delete(ownerId: string, key: string): Promise<void> { await unlink(this.path(ownerId, key)); }
 }
 
@@ -39,16 +41,29 @@ export class S3PrivateStorage implements StorageAdapter {
   constructor() {
     const endpoint = process.env.S3_ENDPOINT;
     const bucket = process.env.S3_BUCKET;
-    if (!endpoint || !bucket || !process.env.S3_ACCESS_KEY || !process.env.S3_SECRET_KEY) throw new Error("S3 storage is not configured");
+    const accessKey = process.env.S3_ACCESS_KEY || process.env.S3_ACCESS_KEY_ID;
+    const secretKey = process.env.S3_SECRET_KEY || process.env.S3_SECRET_ACCESS_KEY;
+    if (!endpoint || !bucket || !accessKey || !secretKey) throw new Error("S3 storage is not configured");
     this.bucket = bucket;
     this.client = new S3Client({ endpoint, region: process.env.S3_REGION || "us-east-1", forcePathStyle: true,
-      credentials: { accessKeyId: process.env.S3_ACCESS_KEY, secretAccessKey: process.env.S3_SECRET_KEY } });
+      credentials: { accessKeyId: accessKey, secretAccessKey: secretKey } });
   }
   async put(ownerId: string, key: string, body: Readable, contentType: string): Promise<void> {
-    await this.client.send(new PutObjectCommand({ Bucket: this.bucket, Key: safeKey(ownerId, key), Body: body, ContentType: contentType }));
+    const chunks: Buffer[] = [];
+    let length = 0;
+    for await (const chunk of body) {
+      const buffer = Buffer.from(chunk);
+      length += buffer.length;
+      if (length > 25 * 1024 * 1024) throw new Error("S3_UPLOAD_TOO_LARGE");
+      chunks.push(buffer);
+    }
+    const payload = Buffer.concat(chunks);
+    await this.client.send(new PutObjectCommand({ Bucket: this.bucket, Key: safeKey(ownerId, key),
+      Body: payload, ContentLength: payload.length, ContentType: contentType }));
   }
-  async get(ownerId: string, key: string): Promise<Readable> {
-    const response = await this.client.send(new GetObjectCommand({ Bucket: this.bucket, Key: safeKey(ownerId, key) }));
+  async get(ownerId: string, key: string, range?: { start: number; end: number }): Promise<Readable> {
+    const response = await this.client.send(new GetObjectCommand({ Bucket: this.bucket, Key: safeKey(ownerId, key),
+      Range: range ? `bytes=${range.start}-${range.end}` : undefined }));
     if (!response.Body) throw new Error("STORAGE_OBJECT_MISSING");
     return response.Body as Readable;
   }

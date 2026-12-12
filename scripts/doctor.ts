@@ -15,7 +15,9 @@ async function main() {
   } catch { results.mongo = "unavailable"; results.authIndexes = "unavailable"; }
   results.mail = await verifyEmailTransport() ? "reachable" : "unavailable";
   results.storage = process.env.STORAGE_DRIVER === "s3"
-    ? process.env.S3_ENDPOINT && process.env.S3_BUCKET && process.env.S3_ACCESS_KEY && process.env.S3_SECRET_KEY ? "S3 configured" : "S3 incomplete"
+    ? process.env.S3_ENDPOINT && process.env.S3_BUCKET &&
+      (process.env.S3_ACCESS_KEY || process.env.S3_ACCESS_KEY_ID) &&
+      (process.env.S3_SECRET_KEY || process.env.S3_SECRET_ACCESS_KEY) ? "S3 configured" : "S3 incomplete"
     : process.env.NODE_ENV === "production" ? "local storage is not durable for serverless" : "local private storage";
   results.vapid = process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY ? "configured" : "optional: not configured";
   results.worker = process.env.WORKER_EXTERNAL === "true" ? "external worker declared; verify deployment" : "run worker:dev separately";

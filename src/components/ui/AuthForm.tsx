@@ -23,6 +23,7 @@ export function AuthForm({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
   const title =
     mode === "login"
       ? t.login
@@ -35,6 +36,7 @@ export function AuthForm({
     event.preventDefault();
     setBusy(true);
     setError("");
+    setFieldErrors({});
     setMessage("");
     const data = new FormData(event.currentTarget);
     const email = String(data.get("email") || "");
@@ -76,11 +78,16 @@ export function AuthForm({
       if (result.error) throw new Error(result.error.code || "AUTH_ERROR");
       router.push(`/${locale}/login`);
     } catch (reason) {
-      setError(
-        reason instanceof Error && reason.message === "EMAIL_NOT_CONFIGURED"
-          ? t.emailUnavailable
-          : t.authError,
-      );
+      const code = reason instanceof Error ? reason.message : "AUTH_ERROR";
+      if (code === "EMAIL_NOT_CONFIGURED") setError(t.emailUnavailable);
+      else if (mode === "login" && /INVALID_(EMAIL_OR_PASSWORD|PASSWORD|CREDENTIALS)|USER_NOT_FOUND/i.test(code))
+        setFieldErrors({ password: locale === "fa"
+        ? "ایمیل یا رمز عبور درست نیست." : "Email or password is incorrect." });
+      else if (mode === "register" && /EMAIL|USER_ALREADY/i.test(code))
+        setFieldErrors({ email: locale === "fa" ? "این ایمیل قبلاً ثبت شده است." : "This email is already registered." });
+      else if (/PASSWORD/i.test(code)) setFieldErrors({ password: locale === "fa"
+        ? "رمز عبور شرایط لازم را ندارد." : "This password does not meet the requirements." });
+      else setError(t.authError);
     } finally {
       setBusy(false);
     }
@@ -93,7 +100,7 @@ export function AuthForm({
       <span className="section-kicker">LIFEOS / {t.tagline}</span>
       <h1>{title}</h1>
       <p className="auth-lead">{t.welcomeSub}</p>
-      <form onSubmit={submit}>
+      <form method="post" onSubmit={submit}>
         {mode === "register" && (
           <>
             <label className="field-label" htmlFor="auth-name">
@@ -124,8 +131,12 @@ export function AuthForm({
                 required
                 autoComplete="email"
                 dir="ltr"
+                aria-invalid={Boolean(fieldErrors.email)}
+                aria-describedby={fieldErrors.email ? "auth-email-error" : undefined}
+                onChange={() => setFieldErrors((current) => ({ ...current, email: undefined }))}
               />
             </div>
+            {fieldErrors.email && <p id="auth-email-error" className="field-error" role="alert">{fieldErrors.email}</p>}
           </>
         )}
         {mode !== "forgot" && (
@@ -145,8 +156,12 @@ export function AuthForm({
                   mode === "login" ? "current-password" : "new-password"
                 }
                 dir="ltr"
+                aria-invalid={Boolean(fieldErrors.password)}
+                aria-describedby={fieldErrors.password ? "auth-password-error" : undefined}
+                onChange={() => setFieldErrors((current) => ({ ...current, password: undefined }))}
               />
             </div>
+            {fieldErrors.password && <p id="auth-password-error" className="field-error" role="alert">{fieldErrors.password}</p>}
           </>
         )}
         {error && (

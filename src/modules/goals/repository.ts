@@ -10,6 +10,9 @@ export type GoalDocument = {
   target: string | null;
   unit: string | null;
   plan: string;
+  startDate?: string | null;
+  endDate?: string | null;
+  archivedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
   version: number;
@@ -20,7 +23,7 @@ export type GoalDocument = {
 export type TaskDocument = {
   _id: ObjectId;
   ownerId: string;
-  goalId: ObjectId;
+  goalId: ObjectId | null;
   title: string;
   titleNormalized: string;
   status: "open" | "done";
@@ -31,10 +34,13 @@ export type TaskDocument = {
   parentId: ObjectId | null;
   recurrenceId: ObjectId | null;
   checklist: { id: string; title: string; done: boolean }[];
+  noteSourceRef?: string;
+  planSourceRef?: string;
   createdAt: Date;
   updatedAt: Date;
   version: number;
   schemaVersion: number;
+  archivedAt?: Date;
   deletedAt?: Date;
 };
 
@@ -85,11 +91,17 @@ export async function listOpenTasks(db: Db, ownerId: string, limit = 30) {
 
 export function goalDto(goal: GoalDocument) {
   return { id: goal._id.toHexString(), title: goal.title, description: goal.description,
+    target: goal.target, unit: goal.unit, plan: goal.plan, startDate: goal.startDate ?? null, endDate: goal.endDate ?? null,
+    archivedAt: goal.archivedAt?.toISOString() ?? null,
     createdAt: goal.createdAt.toISOString(), updatedAt: goal.updatedAt.toISOString(), version: goal.version };
 }
 
 export function taskDto(task: TaskDocument) {
-  return { id: task._id.toHexString(), goalId: task.goalId.toHexString(), title: task.title,
-    status: task.status, dueAt: task.dueAt?.toISOString() ?? null, dueDate: task.dueDate,
+  return { id: task._id.toHexString(), goalId: task.goalId?.toHexString() ?? null, title: task.title,
+    status: task.status, priority: task.priority, dueAt: task.dueAt?.toISOString() ?? null, dueDate: task.dueDate,
+    projectId: task.projectId?.toHexString() ?? null, parentId: task.parentId?.toHexString() ?? null,
+    recurrenceId: task.recurrenceId?.toHexString() ?? null,
+    isPlanStep: Boolean(task.planSourceRef),
+    checklist: task.checklist, archivedAt: task.archivedAt?.toISOString() ?? null,
     createdAt: task.createdAt.toISOString(), updatedAt: task.updatedAt.toISOString(), version: task.version };
 }

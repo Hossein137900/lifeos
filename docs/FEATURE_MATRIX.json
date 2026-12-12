@@ -1,34 +1,773 @@
 {
   "schemaVersion": 1,
+  "qaRun": {
+    "date": "2026-12-11",
+    "environment": "local Windows; transaction-capable MongoDB; isolated QA database and private storage",
+    "browserRunId": "1796992988112_3132",
+    "browserResult": "Full isolated production build: 104 passed, 1 desktop-only skip, across desktop Chromium, mobile Chromium and mobile WebKit (1796992988112_3132), including bilingual installed-PWA launch. After the landscape and signed-out refinements, the final mobile Chromium and WebKit launch flow passed 2/2 on a fresh isolated build (1796994614799_1332). npm run verify passed with 12 unit tests, 65 integration tests and a production build. Physical iPhone launch remains unverified",
+    "pressureRunId": "1796908518329_200",
+    "report": "docs/QA_REPORT.md"
+  },
   "statusLegend": {
-    "implementationStatus": ["not_started", "partial", "implemented"],
-    "verificationStatus": ["not_run", "passed", "failed", "blocked", "skipped"]
+    "implementationStatus": [
+      "not_started",
+      "partial",
+      "implemented"
+    ],
+    "verificationStatus": [
+      "not_run",
+      "passed",
+      "failed",
+      "blocked",
+      "skipped"
+    ]
   },
   "features": [
-    { "id": "F01", "name": "Connections", "acceptance": "Both owned endpoints exist; unique relation; safe deletion", "codePaths": ["src/core/models/contracts.ts", "src/core/db/indexes.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F02", "name": "Dashboard and widgets", "acceptance": "Owned summaries, notifications and configurable widgets", "codePaths": ["app/[locale]/(app)/page.tsx", "src/components/shell/AppShell.tsx"], "tests": ["tests/e2e/flow.spec.ts"], "evidence": ["Owner-scoped summary and notification appeared in browser test; widget configuration remains"], "blockers": [], "implementationStatus": "partial", "verificationStatus": "passed" },
-    { "id": "F03", "name": "Quick capture and inbox", "acceptance": "Capture and convert text, link or file with provenance", "codePaths": ["src/core/models/contracts.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F04", "name": "Global search", "acceptance": "Owned, normalized and paginated cross-module search", "codePaths": ["app/api/search/route.ts", "src/core/search/normalize.ts", "app/[locale]/(app)/search/page.tsx"], "tests": ["tests/unit/core.test.ts", "tests/e2e/flow.spec.ts"], "evidence": ["Persian/Arabic normalization and owner goal search tested; more modules and cursors remain"], "blockers": [], "implementationStatus": "partial", "verificationStatus": "passed" },
-    { "id": "F05", "name": "Automation", "acceptance": "Registered trigger/condition/action engine with recursion, rate and cooldown limits", "codePaths": ["src/core/jobs/worker.ts", "src/core/models/contracts.ts"], "tests": ["tests/integration/flow.test.ts"], "evidence": ["Durable job and local effect receipt tested; user rules are absent"], "blockers": [], "implementationStatus": "partial", "verificationStatus": "passed" },
-    { "id": "F06", "name": "Tasks and projects", "acceptance": "Owned CRUD, projects, hierarchy, recurrence and conflicts", "codePaths": ["src/modules/goals/repository.ts", "app/api/tasks/route.ts", "app/api/tasks/[id]/route.ts", "app/[locale]/(app)/today/page.tsx"], "tests": ["tests/integration/flow.test.ts", "tests/e2e/flow.spec.ts"], "evidence": ["Goal-linked task creation and owner-filtered task API tested; projects and recurrence remain"], "blockers": [], "implementationStatus": "partial", "verificationStatus": "passed" },
-    { "id": "F07", "name": "Goals and action plans", "acceptance": "Owned goals, plans, progress and task links", "codePaths": ["src/modules/goals/schema.ts", "src/modules/goals/service.ts", "app/api/goals/route.ts", "app/[locale]/(app)/goals/new/page.tsx"], "tests": ["tests/integration/flow.test.ts", "tests/e2e/flow.spec.ts"], "evidence": ["Atomic goal plus task and idempotent event passed; progress and plans remain"], "blockers": [], "implementationStatus": "partial", "verificationStatus": "passed" },
-    { "id": "F08", "name": "Calendar and today", "acceptance": "Timezone-aware today, all-day and timed events, Persian/Gregorian recurrence", "codePaths": ["app/[locale]/(app)/today/page.tsx", "src/core/models/contracts.ts"], "tests": ["tests/e2e/flow.spec.ts"], "evidence": ["Today task list displayed in browser; event calendar and recurrence remain"], "blockers": [], "implementationStatus": "partial", "verificationStatus": "passed" },
-    { "id": "F09", "name": "Notifications and reminders", "acceptance": "Owned in-app notifications and durable reminders; push is at-least-once", "codePaths": ["src/core/jobs/worker.ts", "app/api/notifications/route.ts", "app/[locale]/(app)/page.tsx"], "tests": ["tests/integration/flow.test.ts", "tests/e2e/flow.spec.ts"], "evidence": ["Worker-created in-app notification appeared on dashboard; scheduling and push remain"], "blockers": [], "implementationStatus": "partial", "verificationStatus": "passed" },
-    { "id": "F10", "name": "Habits and routines", "acceptance": "Unique habit occurrence and bounded routine steps", "codePaths": ["src/core/models/contracts.ts", "src/core/db/indexes.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F11", "name": "Focus and time", "acceptance": "Persist start, pause and end with owned task link", "codePaths": ["src/core/models/contracts.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F12", "name": "Notes and journal", "acceptance": "Versioned owned notes, journal date and conflict resolution", "codePaths": ["src/core/models/contracts.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F13", "name": "Dollar and gold market", "acceptance": "Attributed unit-aware quotes with source timestamp", "codePaths": ["src/core/models/contracts.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F14", "name": "Trades and assets", "acceptance": "Weighted-average cost, fees, no overselling, realized/unrealized values", "codePaths": ["src/core/models/contracts.ts", "src/core/finance/decimal.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F15", "name": "Income, expenses and budgets", "acceptance": "Exact cash-basis ledger with transfers and currencies kept distinct", "codePaths": ["src/core/models/contracts.ts", "src/core/finance/decimal.ts"], "tests": [], "evidence": ["Shared decimal utility tested separately; ledger is absent"], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F16", "name": "Installments and renewals", "acceptance": "Obligations, occurrences and payments without double counting", "codePaths": ["src/core/models/contracts.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F17", "name": "Weather", "acceptance": "Owned location and attributed cached forecast", "codePaths": ["src/core/models/contracts.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F18", "name": "Library and PDF", "acceptance": "Private book, progress, sessions and annotations", "codePaths": ["src/core/models/contracts.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F19", "name": "Personal audio", "acceptance": "Owned tracks and playlists with playback progress", "codePaths": ["src/core/models/contracts.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F20", "name": "Files and photos", "acceptance": "Validated private upload, quota and authorized range download", "codePaths": ["src/core/storage/adapter.ts", "src/core/models/contracts.ts"], "tests": [], "evidence": ["Private local and S3 adapter contracts exist; upload and download routes are absent"], "blockers": [], "implementationStatus": "partial", "verificationStatus": "not_run" },
-    { "id": "F21", "name": "Links and read later", "acceptance": "Owned bookmark CRUD and reading state", "codePaths": ["src/core/models/contracts.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F22", "name": "Shopping and wishes", "acceptance": "Lists, estimates, actual costs and optional transaction link", "codePaths": ["src/core/models/contracts.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F23", "name": "Collection builder and API widget", "acceptance": "Versioned field schema and encrypted server-only connection secrets", "codePaths": ["src/core/models/contracts.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F24", "name": "App modes", "acceptance": "Per-mode layout, theme and notification policy", "codePaths": ["src/core/models/contracts.ts"], "tests": [], "evidence": [], "blockers": [], "implementationStatus": "not_started", "verificationStatus": "not_run" },
-    { "id": "F25", "name": "Themes", "acceptance": "Ten presets, constrained editor with save/preview/cancel/reset and three quality modes", "codePaths": ["src/design/themes.ts", "src/design/preferences.ts", "src/components/ui/ThemeEditor.tsx", "src/design/QualityControls.tsx"], "tests": ["tests/unit/core.test.ts", "tests/e2e/flow.spec.ts"], "evidence": ["All 10 palette contrasts, persisted preset/custom theme and lite mode tested; preview/cancel/reset and all qualities need broader verification"], "blockers": [], "implementationStatus": "partial", "verificationStatus": "passed" }
-  ]
+    {
+      "id": "F01",
+      "name": "Connections",
+      "acceptance": "Both owned endpoints exist; unique relation; safe deletion",
+      "codePaths": [
+        "src/core/relations/service.ts",
+        "app/api/links",
+        "src/components/ui/RelatedItems.tsx"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts"
+      ],
+      "evidence": [
+        "Owned typed links and same-owner checks pass integration; picker now covers search results across goals, tasks, notes, bookmarks, files and records",
+        "Project deletion now tombstones incoming and outgoing links in the same transaction. Owner denial, operation replay and hidden link results pass integration (58/58)"
+      ],
+      "blockers": [
+        "Some list-only entity surfaces still lack connection controls; archive and delete cleanup beyond the verified goal/task/note/bookmark/project paths need broader verification"
+      ],
+      "implementationStatus": "partial",
+      "verificationStatus": "failed",
+      "verificationCommands": [
+        "npm run test:integration"
+      ]
+    },
+    {
+      "id": "F02",
+      "name": "Dashboard and widgets",
+      "acceptance": "Owned summaries, notifications and configurable widgets",
+      "codePaths": [
+        "src/modules/dashboard/service.ts",
+        "src/components/ui/DashboardBoard.tsx",
+        "app/api/dashboard",
+        "app/[locale]/(app)/page.tsx"
+      ],
+      "tests": [
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Owner layout, module toggles, widget move/size controls, independent fetch and real summary pass integration and build",
+        "Browser audit now covers ten presets, three quality levels and six widths in both directions; widget-level accessibility remains open"
+      ],
+      "blockers": [
+        "Full mobile and accessibility browser audit pending"
+      ],
+      "implementationStatus": "partial",
+      "verificationStatus": "failed",
+      "verificationCommands": [
+        "npm run test:qa:e2e"
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "Quick capture and inbox",
+      "acceptance": "Capture and convert text, link or file with provenance",
+      "codePaths": [
+        "src/modules/inbox/service.ts",
+        "app/api/inbox",
+        "src/components/ui/QuickCapture.tsx"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts"
+      ],
+      "evidence": [
+        "Idempotent capture and conversion to task, note, bookmark and one finance expense; file/photo/audio upload, browser microphone path and owner-derived recent action shortcuts added"
+      ],
+      "blockers": [
+        "Recording on real devices and recent-action shortcuts in browser remain unverified"
+      ],
+      "implementationStatus": "partial",
+      "verificationStatus": "failed",
+      "verificationCommands": [
+        "npm run test:integration"
+      ]
+    },
+    {
+      "id": "F04",
+      "name": "Global search",
+      "acceptance": "Owned, normalized and paginated cross-module search",
+      "codePaths": [
+        "app/api/search/route.ts",
+        "src/core/search/normalize.ts",
+        "src/components/ui/SearchBox.tsx"
+      ],
+      "tests": [
+        "tests/unit/core.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Merged owned cursor search now covers six entity types, count, tag/status/date filters and normalized file names",
+        "A browser test confirms a second account sees zero count and zero results for another owner's goal and task query",
+        "Goal search and zero-result owner isolation pass in all three browser projects; hydration-ready input fixed",
+        "Notes and files plus tag, status and date filters passed a focused three-browser test on 2026-12-10",
+        "Personal records now show active, non-file field previews and exclude inactive parent collections. Fifty-one owned records pass stable cursor and Load more pagination, Persian letter/digit normalization and record-detail navigation in all three browser projects (1796905931921_25508)"
+      ],
+      "blockers": [],
+      "implementationStatus": "implemented",
+      "verificationStatus": "passed",
+      "verificationCommands": [
+        "npm run test:unit",
+        "npm run test:qa:e2e:isolated"
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "Automation",
+      "acceptance": "Registered trigger/condition/action engine with recursion, rate and cooldown limits",
+      "codePaths": [
+        "src/modules/automations/service.ts",
+        "src/components/ui/AutomationBoard.tsx",
+        "app/api/automations",
+        "scripts/worker.ts",
+        "src/core/db/indexes.ts"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Registry rules, five templates, preview, cooldown, event receipts, run history and retry pass integration",
+        "Isolated integration tests verify disabled-module skips, one lease across two workers, stale task-version suppression and disabled market-alert suppression (40/40 integration on 2026-12-10)",
+        "An owned UTC-hour bucket limits local actions to 60 per hour in the same transaction. Expired-lease recovery, replay after simulated requeue, Persian threshold and rate skip passed 60/60 integration; the task-to-notification UI flow, refresh, toggle, second-account isolation and bilingual layout passed all three browser projects (1796909075120_8324)"
+      ],
+      "blockers": [],
+      "implementationStatus": "implemented",
+      "verificationStatus": "passed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e:isolated"
+      ]
+    },
+    {
+      "id": "F06",
+      "name": "Tasks and projects",
+      "acceptance": "Owned CRUD, projects, hierarchy, recurrence and conflicts",
+      "codePaths": [
+        "src/modules/tasks/service.ts",
+        "src/modules/projects/service.ts",
+        "src/components/ui/TaskEditor.tsx",
+        "src/components/ui/TaskBoard.tsx",
+        "src/components/ui/ProjectEditor.tsx",
+        "app/api/tasks",
+        "app/api/projects",
+        "app/[locale]/(app)/tasks",
+        "app/[locale]/(app)/projects"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Owned CRUD, hierarchy, checklist, projects, goal correction and Persian/Gregorian task recurrence with month-end test",
+        "Server-side task status, due-date, project and goal filters plus cursor pagination pass browser tests",
+        "An owned upcoming recurrence can change its date, calendar, cadence, weekdays and end date without rewriting completed tasks. Version, duplicate-date and chronology conflicts pass integration; bilingual UI passes all three browser projects",
+        "Simultaneous completion and series edit yield one committed winner; two completed occurrences reject an earlier next date. Archive/restore, owned checklist changes and child detachment on parent deletion pass 65/65 integration. Project creation/status, task completion, checklist, subtasks, archive recovery, protected project deletion and RTL pass desktop Chrome, emulated Android Chrome and emulated iPhone WebKit (1796911303521_12404)"
+      ],
+      "blockers": [],
+      "implementationStatus": "implemented",
+      "verificationStatus": "passed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e"
+      ]
+    },
+    {
+      "id": "F07",
+      "name": "Goals and action plans",
+      "acceptance": "Owned goals, plans, progress and task links",
+      "codePaths": [
+        "src/modules/goals/action-plan.ts",
+        "src/modules/goals/manage.ts",
+        "app/api/goals",
+        "src/components/ui/GoalPlanBuilder.tsx",
+        "src/modules/library/service.ts"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Editable action-plan preview and idempotent step generation pass integration; manual and source-tracked progress retained",
+        "Applied plan steps can be moved or retitled within goal bounds without duplicate tasks; owner, version, completion and direct-task bypass checks pass integration and all three browser projects",
+        "A completed PDF reading session can be corrected with an audit record; book progress and source-linked goal progress recalculate without duplication. Integration, backup/restore and all three browser projects passed"
+      ],
+      "blockers": [],
+      "implementationStatus": "implemented",
+      "verificationStatus": "passed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e:isolated"
+      ]
+    },
+    {
+      "id": "F08",
+      "name": "Calendar and today",
+      "acceptance": "Timezone-aware today, all-day and timed events, Persian/Gregorian recurrence",
+      "codePaths": [
+        "src/core/time/recurrence.ts",
+        "src/modules/calendar/service.ts",
+        "src/modules/calendar/calendar-grid.ts",
+        "src/modules/calendar/persian-calendar.ts",
+        "src/components/ui/CalendarBoard.tsx",
+        "src/components/ui/EventEditor.tsx",
+        "app/api/calendar",
+        "app/api/calendar/holidays/route.ts",
+        "app/[locale]/(app)/calendar"
+      ],
+      "tests": [
+        "tests/unit/recurrence.test.ts",
+        "tests/unit/persian-calendar.test.ts",
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Day/week/month shared view, all-day/timed events, bounded Persian/Gregorian recurrence and occurrence edits",
+        "Previous, today and next touch controls pass desktop Chrome, emulated Pixel Chrome and emulated iPhone WebKit after a hydration readiness guard",
+        "A full-series edit rebuilds upcoming occurrences and preserves earlier titles and timezone snapshots; Berlin spring DST gap materialization and duplicate replay pass 62/62 integration. Single-occurrence edit and full-series refresh pass all three browser projects (1796909755173_1504)",
+        "Changing an existing event from daily to weekly now preserves its calendar, interval, month-end rule and until date; the task-series and calendar-series regressions pass 6/6 across the three browser projects (1796984544930_25764)",
+        "The Persian Calendar monthly API now supplies validated official holiday markers and descriptions to the bilingual month grid. Selected-day personal plans appear beside the occasion; source failure preserves them and offers retry. The source flow and existing date controls passed 6/6 across desktop Chrome, emulated mobile Chrome and iPhone WebKit (1797019938110_17132)."
+      ],
+      "blockers": [
+        "Full timezone-preference change, DST overlap, and background/resume behavior are not yet covered in browser and device tests",
+        "The provider exposes holiday descriptions but not a full list of non-holiday observances; source accuracy and physical-device behavior remain externally dependent"
+      ],
+      "implementationStatus": "partial",
+      "verificationStatus": "failed",
+      "verificationCommands": [
+        "npm run test:unit",
+        "npm run test:integration",
+        "npm run test:qa:e2e:isolated"
+      ]
+    },
+    {
+      "id": "F09",
+      "name": "Notifications and reminders",
+      "acceptance": "Owned in-app notifications and durable reminders; push is at-least-once",
+      "codePaths": [
+        "src/modules/notifications/service.ts",
+        "src/modules/notifications/push.ts",
+        "public/sw.js",
+        "app/api/push",
+        "scripts/worker.ts"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Durable in-app reminders and snooze plus owner-scoped Web Push subscriptions, category controls, quiet-hour deferral, retry and expired-endpoint cleanup; integration passed",
+        "App mode now defers Push and wakes deferred deliveries on return to normal; external delivery awaits VAPID/device",
+        "Mobile regression creates and cancels a reminder, saves notification preferences and confirms persistence after reload in all three browser projects (1796983753470_9264)"
+      ],
+      "blockers": [
+        "Local VAPID contact and key configuration plus real browser/device delivery verification required"
+      ],
+      "implementationStatus": "partial",
+      "verificationStatus": "blocked",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e"
+      ]
+    },
+    {
+      "id": "F10",
+      "name": "Habits and routines",
+      "acceptance": "Unique habit occurrence and bounded routine steps",
+      "codePaths": [
+        "src/modules/habits/service.ts",
+        "src/modules/habits/routines.ts",
+        "app/api/habits",
+        "app/api/routines",
+        "app/[locale]/(app)/habits"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Unique local-day habit recording, pause/rest and goal resync; multi-step daily routines and 30-day count tested",
+        "Routine editing retains completed-day step snapshots; 30-day history and the edit form passed integration and browser tests"
+      ],
+      "blockers": [
+        "Habit and routine reporting beyond 30-day completion entries, plus offline interactions, remain"
+      ],
+      "implementationStatus": "partial",
+      "verificationStatus": "failed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e"
+      ]
+    },
+    {
+      "id": "F11",
+      "name": "Focus and time",
+      "acceptance": "Persist start, pause and end with owned task link",
+      "codePaths": [
+        "src/modules/focus/service.ts",
+        "app/api/focus",
+        "app/[locale]/(app)/focus"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts"
+      ],
+      "evidence": [
+        "Timestamp-based pause/resume/end, single active session, linked task/project/book and break countdown are implemented"
+      ],
+      "blockers": [
+        "Background and lock-screen device checks remain"
+      ],
+      "implementationStatus": "partial",
+      "verificationStatus": "blocked",
+      "verificationCommands": [
+        "npm run test:integration"
+      ]
+    },
+    {
+      "id": "F12",
+      "name": "Notes and journal",
+      "acceptance": "Versioned owned notes, journal date and conflict resolution",
+      "codePaths": [
+        "src/modules/notes/service.ts",
+      "src/components/ui/NoteEditor.tsx",
+      "src/components/ui/SafeMarkdownPreview.tsx",
+        "app/api/notes",
+        "app/[locale]/(app)/notes"
+      ],
+      "tests": [
+      "tests/integration/flow.test.ts",
+      "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+      "Owned versioned note CRUD, journal date, queued autosave with browser conflict/copy flow, interactive checklist and idempotent selected-text task with backlink",
+      "Safe lazy-loaded Markdown/GFM preview strips raw HTML, rejects unsafe URLs and prevents automatic remote-image requests; selected-text-to-task UI and source backlink passed desktop Chrome, emulated Android Chrome and emulated iPhone WebKit (1796989576715_10988)"
+      ],
+    "blockers": [],
+    "implementationStatus": "implemented",
+    "verificationStatus": "passed",
+      "verificationCommands": [
+      "npm run test:integration",
+      "npm run test:qa:e2e:isolated"
+      ]
+    },
+    {
+      "id": "F13",
+      "name": "Dollar and gold market",
+      "acceptance": "Attributed unit-aware quotes with source timestamp",
+      "codePaths": [
+        "src/modules/market/service.ts",
+        "app/api/market",
+        "src/components/ui/MarketBoard.tsx"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "scripts/qa-market-live.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "NerkhAra's documented public feed maps four distinct toman assets with provider and source/fetch time attribution; read-only live smoke passed on 2026-12-10",
+        "Optional Arzhaam adapter, owned watchlist, quote cache/history and fresh threshold alerts pass controlled-provider integration",
+        "Dashboard and API market widgets retain provider link, unit and time alongside the value; derived-widget integration passes",
+        "Market UI source attribution and stale state pass desktop Chrome, emulated Pixel Chrome and emulated iPhone WebKit in English and Persian"
+      ],
+      "blockers": [
+        "Multiple provider error states and real alert crossing need end-to-end verification; optional Arzhaam path still needs its own credential for live smoke"
+      ],
+      "implementationStatus": "partial",
+      "verificationStatus": "failed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run qa:market:live",
+        "npm run test:qa:e2e:isolated"
+      ]
+    },
+    {
+      "id": "F14",
+      "name": "Trades and assets",
+      "acceptance": "Weighted-average cost, fees, no overselling, realized/unrealized values",
+      "codePaths": [
+        "src/modules/trades/service.ts",
+        "app/api/assets",
+        "app/[locale]/(app)/assets"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Weighted-average cost, fee, owner isolation, no overselling and cash entry tested",
+        "Receipt and source-linked transaction are visible from trade, file and finance; past trade correction recomputes holdings, profit and cash atomically in integration and three browser projects",
+        "Manual settlement leaves cash unchanged at execution, posts partial/full cash separately and preserves the remaining amount; correction rebases recorded settlements atomically. Concurrent settlement, owner isolation, idempotency and three-browser UI flow passed"
+      ],
+      "blockers": [],
+      "implementationStatus": "implemented",
+      "verificationStatus": "passed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e:isolated"
+      ]
+    },
+    {
+      "id": "F15",
+      "name": "Income, expenses and budgets",
+      "acceptance": "Exact cash-basis ledger with transfers and currencies kept distinct",
+      "codePaths": [
+        "src/modules/finance/service.ts",
+        "app/api/finance",
+        "app/[locale]/(app)/finance"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Decimal128 account balances, one-document transfer, category budget and atomic manual reversal with audit record passed",
+        "Public transaction route rejects caller-supplied source references and derived asset/loan transaction kinds; internal source-owned posting remains transactional",
+        "Shopping, trade and obligation payment corrections reverse and replace only their own source-linked cash entry in an atomic transaction; integration and targeted browser flows passed",
+        "One-account native-currency period report separates income, expense, transfer, asset and principal; local-day/DST boundaries and restated reversals pass integration, while bilingual report and category chart pass three browser projects"
+      ],
+      "blockers": [],
+      "implementationStatus": "implemented",
+      "verificationStatus": "passed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e:isolated"
+      ]
+    },
+    {
+      "id": "F16",
+      "name": "Installments and renewals",
+      "acceptance": "Obligations, occurrences and payments without double counting",
+      "codePaths": [
+        "src/modules/obligations/service.ts",
+        "app/api/obligations",
+        "src/components/ui/ObligationsBoard.tsx"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Monthly Persian/Gregorian occurrence, partial payment, finance classification, reminder update and horizon worker pass integration",
+        "Payment adjustment and void reverse or replace the source-linked cash entry, update remaining balance and reminder, and retain an audit record; integration and all three targeted browser projects passed",
+        "Owned PDF/image receipt links payment, file and financial entry; after correction it links the replacement entry too. Integration and all three targeted browser projects passed",
+        "Principal, interest and fees are stored separately in one cash transaction; corrected reports, budgets and balances pass integration and a 12-case three-browser regression run",
+        "Explicit renewal extends a bounded active monthly schedule by at most one year, preserves prior payments and reminders, creates unique new due dates and passes integration plus three-browser bilingual UI flow"
+      ],
+      "blockers": [],
+      "implementationStatus": "implemented",
+      "verificationStatus": "passed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e:isolated"
+      ]
+    },
+    {
+      "id": "F17",
+      "name": "Weather",
+      "acceptance": "Owned location and attributed cached forecast",
+      "codePaths": [
+        "src/modules/weather/service.ts",
+        "app/api/weather",
+        "app/[locale]/(app)/weather",
+        "src/components/ui/WeatherBoard.tsx",
+        "src/modules/dashboard/service.ts"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Owner locations and shared coordinate cache tested with controlled provider responses",
+        "After user confirmed personal noncommercial use, npm run qa:weather:live read weather and air endpoints successfully on 2026-12-10",
+        "Default city persists and drives dashboard weather; ordering, deletion fallback and owner isolation pass integration. Browser flow covers search, save, order, delete, reload, bilingual labels and independent weather-error/air-success states in desktop Chrome, emulated Android Chrome and emulated iPhone WebKit"
+      ],
+      "blockers": [],
+      "implementationStatus": "implemented",
+      "verificationStatus": "passed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run qa:weather:live",
+        "npm run test:qa:e2e:isolated"
+      ]
+    },
+    {
+      "id": "F18",
+      "name": "Library and PDF",
+      "acceptance": "Private book, progress, sessions and annotations",
+      "codePaths": [
+        "src/modules/library/service.ts",
+        "src/components/ui/BookReader.tsx",
+        "app/api/books",
+        "app/[locale]/(app)/library"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Private PDF.js reader, nearby-page rendering, annotations, bookmarks and explicit reading sessions pass service integration/build",
+        "A browser test uploads and renders a real PDF, confirms progress changes only after a recorded session, and detects an image-only PDF",
+        "Completed reading sessions support owner-scoped paginated history, audited correction and recalculated book/goal progress; integration, backup/restore and targeted browser checks passed on all three projects. A transient mobile private-PDF HTTP response failure was not reproduced in the retry run; the reader offers retry on load failure",
+        "HTTP mobile regression confirms actual PDF text pixels rendered in the library canvas on desktop Chrome, emulated Android Chrome and emulated iPhone WebKit (1796983753470_9264)"
+      ],
+      "blockers": [
+      "Password-protected PDF entry has UI but still needs a real encrypted fixture in browser QA; the nearby-scroll layout renders only the current page and its neighbors and does not advance the page as the user scrolls. Offline PDF behavior also remains unverified"
+      ],
+      "implementationStatus": "partial",
+      "verificationStatus": "failed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e"
+      ]
+    },
+    {
+      "id": "F19",
+      "name": "Personal audio",
+      "acceptance": "Owned tracks and playlists with playback progress",
+      "codePaths": [
+        "src/modules/audio/service.ts",
+        "src/components/ui/AudioEngine.tsx",
+        "src/components/ui/AudioBoard.tsx",
+        "app/api/audio"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Owned tracks/playlists/progress and global engine with queue, seek, volume, sleep timer and Media Session pass integration/build; locally generated rain/wind persists across client navigation in browser test"
+      ],
+      "blockers": [
+        "Actual background and lock-screen playback checks on a physical device remain"
+      ],
+      "implementationStatus": "partial",
+      "verificationStatus": "blocked",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e"
+      ]
+    },
+    {
+      "id": "F20",
+      "name": "Files and photos",
+      "acceptance": "Validated private upload, quota and authorized range download",
+      "codePaths": [
+        "src/modules/files/service.ts",
+        "src/core/storage/adapter.ts",
+        "app/api/files",
+        "app/api/files/[id]/thumbnail/route.ts",
+        "app/[locale]/(app)/files"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Magic-byte validation, private local storage, owner quota and ranged bytes passed",
+        "Owner-authorized bounded WebP thumbnail route and private theme background pass browser and integration tests",
+        "S3 adapter now accepts standard access-key environment aliases and a bounded binary upload; npm run qa:s3 passed an isolated object upload, full and range reads, then deleted the object",
+        "LAN HTTP-safe client IDs and canvas PDF preview now pass image decode and actual PDF ink rendering in all three browser projects; all 54 main bilingual routes open on each project (1796983753470_9264)"
+      ],
+      "blockers": [
+        "Offline file selection and full S3 deployment with UI and restore verification remain"
+      ],
+      "implementationStatus": "partial",
+      "verificationStatus": "failed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e",
+        "npm run qa:s3"
+      ]
+    },
+    {
+      "id": "F21",
+      "name": "Links and read later",
+      "acceptance": "Owned bookmark CRUD and reading state",
+      "codePaths": [
+        "src/modules/bookmarks/service.ts",
+        "src/modules/bookmarks/metadata.ts",
+        "app/api/bookmarks",
+        "app/[locale]/(app)/bookmarks"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/unit/bookmark-metadata.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Owned manual URL, tags, favorites and read status passed",
+        "Optional HTTPS metadata fill uses public DNS address validation, pinned socket lookup, no redirects and bounded response; invalid destination tests pass",
+        "A browser test confirms a blocked metadata destination cannot prevent manual bookmark saving and a stubbed success fills both editable fields",
+        "A direct HTTPS smoke test retrieved the real title of example.com after fixing Node's all-address lookup callback mode"
+      ],
+      "blockers": [
+        "A full browser-to-public-page metadata request remains unverified; offline bookmark actions are not queued"
+      ],
+      "implementationStatus": "partial",
+      "verificationStatus": "failed",
+      "verificationCommands": [
+        "npm run test:unit",
+        "npm run test:integration",
+        "npm run test:qa:e2e"
+      ]
+    },
+    {
+      "id": "F22",
+      "name": "Shopping and wishes",
+      "acceptance": "Lists, estimates, actual costs and optional transaction link",
+      "codePaths": [
+        "src/modules/shopping/service.ts",
+        "app/api/shopping",
+        "app/[locale]/(app)/shopping"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "One purchase expense in same transaction; Wishlist move preserves item ID and currency; duplicate submission and owner isolation passed",
+        "Receipt attachment links shopping item, file and expense. Source-owned adjustment and undo preserve balance, budget and audit; integration and three-browser UI flow passed"
+      ],
+      "blockers": [],
+      "implementationStatus": "implemented",
+      "verificationStatus": "passed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e:isolated"
+      ]
+    },
+    {
+      "id": "F23",
+      "name": "Collection builder and API widget",
+      "acceptance": "Versioned owned collection schema and server-approved API widget adapters",
+      "codePaths": [
+        "src/modules/collections/service.ts",
+        "src/modules/collections/api-widgets.ts",
+        "app/api/collections",
+        "app/api/api-widgets",
+        "app/[locale]/(app)/collections",
+        "src/components/ui/CollectionDetail.tsx",
+        "src/components/ui/ApiWidgetBoard.tsx"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Versioned personal fields and records plus approved weather/air/market widget adapters pass integration; arbitrary URL is explicitly disabled",
+        "Approved numeric daily weather data now has chart view; arbitrary URL remains disabled by safe fallback",
+        "Market API widgets cache and display provider attribution, source/fetch time and unit with the value",
+        "Schema-generated exact select/status/date/number and bounded text filters reject unknown and retired fields; old values remain in records. Typed filter and display-path validation pass 59 integration tests",
+        "Collection create, record save/filter/reload, schema retirement preview and retained values, server-approved chart, and bilingual layout passed desktop Chrome, emulated Android Chrome and emulated iPhone WebKit across the targeted runs"
+      ],
+      "blockers": [],
+      "implementationStatus": "implemented",
+      "verificationStatus": "passed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e:isolated"
+      ]
+    },
+    {
+      "id": "F24",
+      "name": "App modes",
+      "acceptance": "Per-mode layout, theme and notification policy",
+      "codePaths": [
+        "src/modules/modes/service.ts",
+        "src/components/ui/ModeBoard.tsx",
+        "app/api/modes",
+        "app/[locale]/(app)/modes",
+        "scripts/worker.ts"
+      ],
+      "tests": [
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Four presets and owned custom modes with theme, layout, shortcut and activation pass integration",
+        "Quiet mode Push policy is enforced and tested",
+        "Owned daily/weekday local-time schedules use the shared recurrence engine. Worker lease recovery, simultaneous claims, idempotent activation and deleted-mode disablement pass integration; bilingual save, reload, toggle and delete pass three browser projects"
+      ],
+      "blockers": [],
+      "implementationStatus": "implemented",
+      "verificationStatus": "passed",
+      "verificationCommands": [
+        "npm run test:integration",
+        "npm run test:qa:e2e:isolated"
+      ]
+    },
+    {
+      "id": "F25",
+      "name": "Themes",
+      "acceptance": "Ten presets, constrained editor with save/preview/cancel/reset and three quality modes",
+      "codePaths": [
+        "src/design/themes.ts",
+        "src/design/preferences.ts",
+        "src/components/ui/ThemeEditor.tsx",
+        "src/design/QualityControls.tsx",
+        "app/api/files/[id]/thumbnail/route.ts",
+        "app/api/themes"
+      ],
+      "tests": [
+        "tests/unit/core.test.ts",
+        "tests/integration/flow.test.ts",
+        "tests/e2e/flow.spec.ts"
+      ],
+      "evidence": [
+        "Ten palettes, preview/cancel/reset, copy/delete, owner-safe idempotent save and active deletion tested",
+        "Ten presets x three quality levels x six widths pass in Chrome desktop, emulated Pixel and emulated iPhone; private background, preview/cancel and cross-owner denial pass",
+        "Balanced and full glass surfaces, mobile checkbox chips, reduced-transparency override and 54 bilingual route geometry checks pass in the mobile regression run (1796983753470_9264)"
+      ],
+      "blockers": [
+        "Real-device visual and background-media checks have not run"
+      ],
+      "implementationStatus": "partial",
+      "verificationStatus": "failed",
+      "verificationCommands": [
+        "npm run test:unit",
+        "npm run test:integration",
+        "npm run test:qa:e2e"
+      ]
+    }
+  ],
+  "crossCutting": {
+    "implementationStatus": "partial",
+    "verificationStatus": "passed",
+    "codePaths": [
+      "src/core/account/portability.ts",
+      "src/core/account/purge.ts",
+      "src/pwa/note-sync.ts",
+      "src/pwa/PwaLaunchOverlay.tsx",
+      "app/manifest.ts",
+      "app/[locale]/layout.tsx",
+      "app/api/account/backup/route.ts",
+      "app/api/sync/notes/route.ts"
+    ],
+    "evidence": [
+      "55 integration tests pass including owner-scoped purge, JSON restore, a one-account DST report, concurrent scheduled mode activation, concurrent trade settlement, upcoming task-series edits and bounded obligation renewal",
+      "Browser flow passes offline note replay, version conflict with separate copy, checklist, JSON export and password-confirmed account deletion",
+      "Installed mobile PWA launch simulation passes in Chromium and WebKit: Persian and English, portrait and landscape, signed-in dashboard and signed-out login, native image metadata and regular-browser exclusion (1796994614799_1332)"
+    ],
+    "blockers": [
+      "Offline route reload and selected file caching remain; account JSON export buffers the bundle in memory",
+      "Backup import needs broader schema compatibility and crash-recovery testing",
+      "Physical installed-PWA launch and native startup-image timing on iPhone and Android remain unverified"
+    ]
+  }
 }

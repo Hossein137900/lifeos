@@ -24,8 +24,9 @@ export async function processOneJob(now = new Date()): Promise<boolean> {
     await session.withTransaction(async () => {
       const current = await jobs.findOne({ _id: job._id, status: "leased" }, { session });
       if (!current) return;
-      const userId = ObjectId.isValid(job.ownerId) ? new ObjectId(job.ownerId) : job.ownerId;
-      const user = await db.collection<{ _id: ObjectId | string; deletedAt?: Date }>("user").findOne({ _id: userId, deletedAt: { $exists: false } }, { session });
+      const user = await db.collection<{ _id: ObjectId | string; deletedAt?: Date }>("user").findOne({
+        _id: { $in: ObjectId.isValid(job.ownerId) ? [job.ownerId, new ObjectId(job.ownerId)] : [job.ownerId] },
+        deletedAt: { $exists: false } }, { session });
       const event = await db.collection<OutboxEvent>("outboxEvents").findOne({ ownerId: job.ownerId, eventId: job.eventId }, { session });
       if (!user || !event) {
         await jobs.updateOne({ _id: job._id }, { $set: { status: "dead", leaseUntil: null, lastErrorCode: "OWNER_OR_EVENT_MISSING", updatedAt: new Date() }, $inc: { version: 1 } }, { session });

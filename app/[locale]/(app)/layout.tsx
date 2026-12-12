@@ -1,13 +1,14 @@
 import { Suspense } from "react";
 import { requireUser } from "@/src/core/auth/session";
-import { getActiveTheme } from "@/src/design/preferences";
+import { getActiveAppearance } from "@/src/design/preferences";
 import { AppShell } from "@/src/components/shell/AppShell";
 import { type Locale } from "@/src/i18n/text";
 
 async function PrivateShell({ children, locale }: { children: React.ReactNode; locale: Locale }) {
   const user = await requireUser(locale);
-  const theme = await getActiveTheme(user.id);
-  return <AppShell locale={locale} userName={user.name || user.email} theme={theme}>{children}</AppShell>;
+  const appearance = await getActiveAppearance(user.id);
+  return <AppShell locale={locale} userId={user.id} userName={user.name || user.email}
+    theme={appearance.tokens} backgroundFileId={appearance.backgroundFileId}>{children}</AppShell>;
 }
 
 export default async function PrivateLayout({ children, params }: {

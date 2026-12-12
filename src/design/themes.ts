@@ -13,7 +13,7 @@ export const themeTokenSchema = z.object({
 export type ThemeTokens = z.infer<typeof themeTokenSchema>;
 
 export const themes: Record<(typeof themeIds)[number], { name: string; tokens: ThemeTokens }> = {
-  obsidian: { name: "Obsidian", tokens: { background: "#090c13", surface: "#171b27", text: "#f6f7fb", muted: "#aeb6c8", accent: "#8ea8ff", border: "#394154" } },
+  obsidian: { name: "Obsidian", tokens: { background: "#080d1e", surface: "#17213b", text: "#f6f7ff", muted: "#bdc7df", accent: "#aaa1ff", border: "#495478" } },
   "midnight-blue": { name: "Midnight Blue", tokens: { background: "#071226", surface: "#142440", text: "#f5f8ff", muted: "#afc1dd", accent: "#80baff", border: "#385070" } },
   aurora: { name: "Aurora", tokens: { background: "#101220", surface: "#23273c", text: "#f9f8ff", muted: "#c2bbd4", accent: "#b59bff", border: "#4a4565" } },
   "deep-ocean": { name: "Deep Ocean", tokens: { background: "#061c28", surface: "#16323e", text: "#f2fcff", muted: "#b2d0d8", accent: "#70d9ec", border: "#3b5b67" } },

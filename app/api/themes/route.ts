@@ -16,8 +16,8 @@ export async function POST(request: Request) {
   const ownerId = await requestOwner(request);
   if (!ownerId) return denied();
   try {
-    const theme = await saveTheme(ownerId, await request.json());
-    return privateJson({ id: theme._id.toHexString(), name: theme.name }, { status: 201 });
+    const result = await saveTheme(ownerId, await request.json());
+    return privateJson(result.value, { status: result.replayed ? 200 : 201 });
   } catch {
     return privateJson({ error: "INVALID_THEME_OR_CONTRAST" }, { status: 400 });
   }

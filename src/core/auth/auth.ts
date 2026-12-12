@@ -2,6 +2,7 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { betterAuth } from "better-auth";
 import { getDb, getMongoClient } from "@/src/core/db/client";
 import { sendEmail } from "@/src/integrations/email/smtp";
+import { activateAccountPurge, enqueueAccountPurge } from "@/src/core/account/purge";
 
 function authSecret(): string {
   const secret = process.env.BETTER_AUTH_SECRET;
@@ -37,6 +38,10 @@ export const auth = betterAuth({
       await sendEmail(user.email, "LifeOS email verification", `Verify your email: ${url}`);
     },
   },
+  user: { deleteUser: { enabled: true,
+    beforeDelete: async (user) => { await enqueueAccountPurge(user.id); },
+    afterDelete: async (user) => { await activateAccountPurge(user.id); },
+  } },
   rateLimit: { enabled: true, storage: "database", window: 60, max: 100 },
   advanced: { ipAddress: {
     ipAddressHeaders: process.env.AUTH_CLIENT_IP_HEADER ? [process.env.AUTH_CLIENT_IP_HEADER] : [],

@@ -1,10 +1,11 @@
 "use client";
 
+import { newOperationId } from "@/src/core/ids/operation-id";
 import { useState } from "react";
 import { Check } from "lucide-react";
 import { text, type Locale } from "@/src/i18n/text";
 
-type Task = { id: string; goalId: string; title: string; status: string; version: number };
+type Task = { id: string; goalId: string | null; title: string; status: string; version: number };
 
 export function TaskList({ locale, initial }: { locale: Locale; initial: Task[] }) {
   const [tasks, setTasks] = useState(initial);
@@ -12,7 +13,7 @@ export function TaskList({ locale, initial }: { locale: Locale; initial: Task[] 
   async function complete(task: Task) {
     setError("");
     const response = await fetch(`/api/tasks/${task.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status: "done", expectedVersion: task.version }) });
+      body: JSON.stringify({ status: "done", expectedVersion: task.version, operationId: newOperationId() }) });
     if (response.ok) setTasks((items) => items.filter((item) => item.id !== task.id));
     else setError(text[locale].authError);
   }
